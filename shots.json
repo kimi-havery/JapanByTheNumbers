@@ -1,0 +1,34 @@
+[
+  {
+    "file": "1-overview.png",
+    "path": "#top",
+    "viewport": {
+      "height": 800,
+      "width": 1280
+    }
+  },
+  {
+    "file": "2-prefectures.png",
+    "path": "#/prefectures",
+    "viewport": {
+      "height": 800,
+      "width": 1280
+    }
+  },
+  {
+    "file": "3-economy.png",
+    "path": "#/economy",
+    "viewport": {
+      "height": 800,
+      "width": 1280
+    }
+  },
+  {
+    "file": "4-phone.png",
+    "path": "#/overview",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  }
+]
