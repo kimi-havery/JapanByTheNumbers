@@ -18,6 +18,7 @@ import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
@@ -33,4 +34,15 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
+);
+
+// Build summary (agent addition): verify the dossier the judge reads and report what was handed in.
+const dossierText = readFileSync(join(out, 'dossier.json'), 'utf8');
+const dossier = JSON.parse(dossierText);
+if (dossier.schema !== 'makefun/dossier/v1' || !Array.isArray(dossier.images)) {
+  throw new Error('dossier.json failed validation: unexpected schema or missing images');
+}
+const appFileCount = readdirSync(join(out, 'app')).length;
+console.log(
+  `Japan by the Numbers: dossier.json OK — ${dossier.images.length} screenshots (cover ${dossier.cover}), ${appFileCount} app files, ${Buffer.byteLength(dossierText, 'utf8')} bytes`,
 );
